@@ -83,7 +83,7 @@ in
       enable = true;
 
       grammarPackages =
-        if pkgs.stdenv.isLinux then
+        if pkgs.stdenv.hostPlatform.isLinux then
           patchedGrammars
         else
           let
