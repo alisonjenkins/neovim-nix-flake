@@ -1912,15 +1912,17 @@
               # rustaceanvim's checkPhase starts rust-analyzer, which never
               # finishes initialising its workspace in the Darwin Nix sandbox
               # ("rust-analyzer did not finish initializing the workspace").
-              (_final: prev: {
-                luajitPackages =
+              (final: prev: {
+                luajit =
                   if prev.stdenv.hostPlatform.isDarwin
                   then
-                    prev.luajitPackages.overrideScope
-                      (_: lprev: {
+                    prev.luajit.override {
+                      self = final.luajit;
+                      packageOverrides = _: lprev: {
                         rustaceanvim = lprev.rustaceanvim.overrideAttrs (_: { doCheck = false; });
-                      })
-                  else prev.luajitPackages;
+                      };
+                    }
+                  else prev.luajit;
               })
               (final: _prev: {
                 master = import inputs.nixpkgs-master {
