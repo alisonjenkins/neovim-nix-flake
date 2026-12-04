@@ -2115,6 +2115,13 @@
               git-async = nvimTest "git-async";
               git-hooks = nvimTest "git-hooks";
               lazyload = nvimTest "lazyload";
+              neotest-fpm = pkgs.runCommand "neotest-fpm-test"
+                {
+                  nativeBuildInputs = [ pkgs.luajit ];
+                } ''
+                luajit ${./.}/tests/lua/test_neotest_fpm.lua
+                touch $out
+              '';
               terraform-tools = pkgs.runCommand "terraform-tools-test"
                 {
                   nativeBuildInputs = [ pkgs.luajit ];
