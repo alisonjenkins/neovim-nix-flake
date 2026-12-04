@@ -17,6 +17,10 @@
     };
 
     settings = {
+      # Local adapter for fpm projects (lua/neotest-fpm.lua). neotest has no
+      # Fortran adapter upstream; this one runs `fpm test` and reads the exit code.
+      adapters = [{ __raw = ''require("neotest-fpm")''; }];
+
       log_level = "warn";
       discovery = { enabled = true; };
       output_panel = { enabled = true; };

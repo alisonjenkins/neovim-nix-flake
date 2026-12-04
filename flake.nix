@@ -1194,6 +1194,7 @@
 
           extraFiles = {
             "ftplugin/http.lua".text = import ./ftplugin/http.lua.nix;
+            "lua/neotest-fpm.lua".source = ./lua/neotest-fpm.lua;
             "lua/terraform-search.lua".source = ./lua/terraform-search.lua;
             "lua/terraform-tools.lua".source = ./lua/terraform-tools.lua;
             # Patched Python highlights query without "except*" keyword
@@ -1224,6 +1225,7 @@
                 direnv
                 fd
                 fortune
+                fprettify
                 ghostscript
                 gofumpt
                 golangci-lint
