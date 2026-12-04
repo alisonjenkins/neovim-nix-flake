@@ -5,6 +5,7 @@
     settings = {
       formatters_by_ft = {
         "_" = [ "trim_whitespace" ];
+        fortran = [ "fprettify" ];
         go = [ "goimports" "golines" "gofmt" "gofumpt" ];
         javascript.__raw = ''
           {
