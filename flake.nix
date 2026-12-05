@@ -1846,8 +1846,6 @@
                 {
                   neovim-unwrapped = (prev.neovim-unwrapped.override { tree-sitter = treeSitter; }).overrideAttrs (old: {
                     patches = (old.patches or [ ]) ++ [
-                      # alisonjenkins/neovim#1: grow the line buffer in place when reading
-                      (forkPatch { pr = 1; rev = "e017bff092b2816829655869106df11c493050e9"; hash = "sha256-aG4Ddrnr6yughN6xadQ1nt1QgHUhymGqw1gleNDJLic="; })
                       # alisonjenkins/neovim#2: measure the line on first use, not on Insert start
                       (forkPatch { pr = 2; rev = "52d4128e6116d0847470db94871518dc4ce715e2"; hash = "sha256-kNA0H72kXWV+VHe/urKewR+21HNJCDEuZf/cFdLVW8M="; })
                       # alisonjenkins/neovim#3: skip runs of printable ASCII when measuring columns
