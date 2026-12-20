@@ -1923,12 +1923,13 @@
                 luajit =
                   if prev.stdenv.hostPlatform.isDarwin
                   then
-                    prev.luajit.override {
-                      self = final.luajit;
-                      packageOverrides = _: lprev: {
-                        rustaceanvim = lprev.rustaceanvim.overrideAttrs (_: { doCheck = false; });
-                      };
-                    }
+                    prev.luajit.override
+                      {
+                        self = final.luajit;
+                        packageOverrides = _: lprev: {
+                          rustaceanvim = lprev.rustaceanvim.overrideAttrs (_: { doCheck = false; });
+                        };
+                      }
                   else prev.luajit;
               })
               (final: _prev: {
