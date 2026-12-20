@@ -8,7 +8,12 @@
 
   inputs = {
     flake-parts.url = "github:hercules-ci/flake-parts";
-    neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
+    # Held with neovim-src below until nixpkgs packages libghostty-vt 1.1.0, which neovim
+    # master needs. Neovim master also moved to a tree-sitter the fork patches below do
+    # not apply to. The overlay is held at the rev whose tree-sitter.nix carries the
+    # cargoHash for this neovim's tree-sitter (v0.27.2). nix-config holds the same pair.
+    neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay/684bbb62cafdb1262aa6a94fd0854ec03fbf946f";
+    neovim-nightly-overlay.inputs.neovim-src.url = "github:neovim/neovim/d7178fb4939f128d9d62b08e347a1c290277a64f";
     nixpkgs-master.url = "github:nixos/nixpkgs";
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-25.11";
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
