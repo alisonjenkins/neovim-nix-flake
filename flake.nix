@@ -8,7 +8,12 @@
 
   inputs = {
     flake-parts.url = "github:hercules-ci/flake-parts";
-    neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay";
+    # Held with neovim-src below until nixpkgs packages libghostty-vt 1.1.0, which neovim
+    # master needs. Neovim master also moved to a tree-sitter the fork patches below do
+    # not apply to. The overlay is held at the rev whose tree-sitter.nix carries the
+    # cargoHash for this neovim's tree-sitter (v0.27.2). nix-config holds the same pair.
+    neovim-nightly-overlay.url = "github:nix-community/neovim-nightly-overlay/684bbb62cafdb1262aa6a94fd0854ec03fbf946f";
+    neovim-nightly-overlay.inputs.neovim-src.url = "github:neovim/neovim/d7178fb4939f128d9d62b08e347a1c290277a64f";
     nixpkgs-master.url = "github:nixos/nixpkgs";
     nixpkgs-stable.url = "github:nixos/nixpkgs/nixos-25.11";
     nixpkgs.url = "github:nixos/nixpkgs/nixpkgs-unstable";
@@ -1845,7 +1850,9 @@
                 in
                 {
                   neovim-unwrapped = (prev.neovim-unwrapped.override { tree-sitter = treeSitter; }).overrideAttrs (old: {
-                    patches = (old.patches or [ ]) ++ [
+                    # nixpkgs carries neovim 0.12.7's backport ec234193 (tui ui_client_stop); the locked
+                    # master already has that code in a different shape, so the backport cannot apply.
+                    patches = prev.lib.filter (p: !prev.lib.hasInfix "ec234193" (toString p)) (old.patches or [ ]) ++ [
                       # alisonjenkins/neovim#2: measure the line on first use, not on Insert start
                       (forkPatch { pr = 2; rev = "52d4128e6116d0847470db94871518dc4ce715e2"; hash = "sha256-kNA0H72kXWV+VHe/urKewR+21HNJCDEuZf/cFdLVW8M="; })
                       # alisonjenkins/neovim#3: skip runs of printable ASCII when measuring columns
@@ -1916,12 +1923,13 @@
                 luajit =
                   if prev.stdenv.hostPlatform.isDarwin
                   then
-                    prev.luajit.override {
-                      self = final.luajit;
-                      packageOverrides = _: lprev: {
-                        rustaceanvim = lprev.rustaceanvim.overrideAttrs (_: { doCheck = false; });
-                      };
-                    }
+                    prev.luajit.override
+                      {
+                        self = final.luajit;
+                        packageOverrides = _: lprev: {
+                          rustaceanvim = lprev.rustaceanvim.overrideAttrs (_: { doCheck = false; });
+                        };
+                      }
                   else prev.luajit;
               })
               (final: _prev: {
